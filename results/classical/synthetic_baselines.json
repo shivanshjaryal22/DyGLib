@@ -1,0 +1,31 @@
+{
+  "dataset": "synthetic",
+  "n_train_benign": 1398,
+  "n_test": 720,
+  "models": {
+    "IsolationForest": {
+      "average_precision": 1.0,
+      "roc_auc": 1.0,
+      "f1_p95": 0.4675324675324675,
+      "best_f1": 0.9999999999995,
+      "best_thresh": 0.06445536429562826,
+      "seconds": 0.23
+    },
+    "OneClassSVM": {
+      "average_precision": 1.0,
+      "roc_auc": 1.0,
+      "f1_p95": 0.4675324675324675,
+      "best_f1": 0.9999999999995,
+      "best_thresh": 3.0516653767981436,
+      "seconds": 0.01
+    },
+    "Autoencoder": {
+      "average_precision": 1.0,
+      "roc_auc": 1.0,
+      "f1_p95": 0.4675324675324675,
+      "best_f1": 0.9999999999995,
+      "best_thresh": 4.017157077789307,
+      "seconds": 3.63
+    }
+  }
+}
