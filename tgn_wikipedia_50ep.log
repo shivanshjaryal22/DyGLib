@@ -1,0 +1,7 @@
+The dataset has 157474 interactions, involving 9227 different nodes
+The training dataset has 79202 interactions, involving 5904 different nodes
+The validation dataset has 23621 interactions, involving 3256 different nodes
+The test dataset has 23621 interactions, involving 3564 different nodes
+The new node validation dataset has 11742 interactions, involving 2134 different nodes
+The new node test dataset has 11765 interactions, involving 2482 different nodes
+922 nodes were used for the inductive testing, i.e. are never seen during training
