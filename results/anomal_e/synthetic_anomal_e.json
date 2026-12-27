@@ -1,0 +1,12 @@
+{
+  "model": "Anomal-E",
+  "dataset": "synthetic",
+  "n_train_benign": 1358,
+  "n_test": 720,
+  "seconds": 1.6,
+  "average_precision": 0.4623292215478166,
+  "roc_auc": 0.728045182215415,
+  "f1_p95": 0.23711340206185566,
+  "best_f1": 0.4866666666661681,
+  "best_thresh": 0.18742384187678807
+}
