@@ -1,0 +1,12 @@
+{
+  "model": "TGN-SVDD",
+  "dataset": "synthetic",
+  "n_train_benign": 1400,
+  "n_test": 1000,
+  "seconds": 2.7,
+  "average_precision": 0.9969499309718692,
+  "roc_auc": 0.9971625000000002,
+  "f1_p95": 0.2222222222222222,
+  "best_f1": 0.9788820088711813,
+  "best_thresh": 0.16312018036842346
+}
