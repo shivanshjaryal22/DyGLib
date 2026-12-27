@@ -1,0 +1,12 @@
+{
+  "model": "E-GraphSAGE",
+  "dataset": "synthetic",
+  "n_train": 1680,
+  "n_test": 720,
+  "seconds": 1.36,
+  "average_precision": 0.3724123624267065,
+  "roc_auc": 0.7318403982161358,
+  "f1_p95": 0.13402061855670103,
+  "best_f1": 0.5000000045233999,
+  "best_thresh": 0.20128725469112396
+}
