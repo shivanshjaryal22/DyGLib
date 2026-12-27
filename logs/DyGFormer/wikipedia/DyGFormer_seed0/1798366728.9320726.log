@@ -1,0 +1,86 @@
+2026-12-27 10:18:48,932 - root - INFO - ********** Run 1 starts. **********
+2026-12-27 10:18:48,932 - root - INFO - configuration is Namespace(dataset_name='wikipedia', batch_size=200, model_name='DyGFormer', gpu=0, num_neighbors=20, sample_neighbor_strategy='recent', time_scaling_factor=1e-06, num_walk_heads=8, num_heads=2, num_layers=2, walk_length=1, time_gap=2000, time_feat_dim=100, position_feat_dim=172, edge_bank_memory_mode='unlimited_memory', time_window_mode='fixed_proportion', patch_size=1, channel_embedding_dim=50, max_input_sequence_length=32, learning_rate=0.0001, dropout=0.1, num_epochs=1, optimizer='Adam', weight_decay=0.0, patience=20, val_ratio=0.15, test_ratio=0.15, num_runs=1, test_interval_epochs=10, negative_sample_strategy='random', load_best_configs=True, device='cuda:0', seed=0, save_model_name='DyGFormer_seed0')
+2026-12-27 10:18:49,704 - root - INFO - model -> Sequential(
+  (0): DyGFormer(
+    (time_encoder): TimeEncoder(
+      (w): Linear(in_features=1, out_features=100, bias=True)
+    )
+    (neighbor_co_occurrence_encoder): NeighborCooccurrenceEncoder(
+      (neighbor_co_occurrence_encode_layer): Sequential(
+        (0): Linear(in_features=1, out_features=50, bias=True)
+        (1): ReLU()
+        (2): Linear(in_features=50, out_features=50, bias=True)
+      )
+    )
+    (projection_layer): ModuleDict(
+      (node): Linear(in_features=172, out_features=50, bias=True)
+      (edge): Linear(in_features=172, out_features=50, bias=True)
+      (time): Linear(in_features=100, out_features=50, bias=True)
+      (neighbor_co_occurrence): Linear(in_features=50, out_features=50, bias=True)
+    )
+    (transformers): ModuleList(
+      (0-1): 2 x TransformerEncoder(
+        (multi_head_attention): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=200, out_features=200, bias=True)
+        )
+        (dropout): Dropout(p=0.1, inplace=False)
+        (linear_layers): ModuleList(
+          (0): Linear(in_features=200, out_features=800, bias=True)
+          (1): Linear(in_features=800, out_features=200, bias=True)
+        )
+        (norm_layers): ModuleList(
+          (0-1): 2 x LayerNorm((200,), eps=1e-05, elementwise_affine=True, bias=True)
+        )
+      )
+    )
+    (output_layer): Linear(in_features=200, out_features=172, bias=True)
+  )
+  (1): MergeLayer(
+    (fc1): Linear(in_features=344, out_features=172, bias=True)
+    (fc2): Linear(in_features=172, out_features=1, bias=True)
+    (act): ReLU()
+  )
+)
+2026-12-27 10:18:49,704 - root - INFO - model name: DyGFormer, #parameters: 4348140 B, 4246.23046875 KB, 4.146709442138672 MB.
+2026-12-27 10:21:00,255 - root - INFO - Epoch: 1, learning rate: 0.0001, train loss: 0.1799
+2026-12-27 10:21:00,255 - root - INFO - train average_precision, 0.9754
+2026-12-27 10:21:00,256 - root - INFO - train roc_auc, 0.9745
+2026-12-27 10:21:00,256 - root - INFO - validate loss: 0.1249
+2026-12-27 10:21:00,256 - root - INFO - validate average_precision, 0.9894
+2026-12-27 10:21:00,256 - root - INFO - validate roc_auc, 0.9881
+2026-12-27 10:21:00,256 - root - INFO - new node validate loss: 0.1500
+2026-12-27 10:21:00,256 - root - INFO - new node validate average_precision, 0.9844
+2026-12-27 10:21:00,256 - root - INFO - new node validate roc_auc, 0.9825
+2026-12-27 10:21:00,256 - root - INFO - save model ./saved_models/DyGFormer/wikipedia/DyGFormer_seed0/DyGFormer_seed0.pkl
+2026-12-27 10:21:00,266 - root - INFO - load model ./saved_models/DyGFormer/wikipedia/DyGFormer_seed0/DyGFormer_seed0.pkl
+2026-12-27 10:21:00,275 - root - INFO - get final performance on dataset wikipedia...
+2026-12-27 10:22:09,168 - root - INFO - validate loss: 0.1249
+2026-12-27 10:22:09,168 - root - INFO - validate average_precision, 0.9894
+2026-12-27 10:22:09,168 - root - INFO - validate roc_auc, 0.9881
+2026-12-27 10:22:09,168 - root - INFO - new node validate loss: 0.1500
+2026-12-27 10:22:09,168 - root - INFO - new node validate average_precision, 0.9844
+2026-12-27 10:22:09,168 - root - INFO - new node validate roc_auc, 0.9825
+2026-12-27 10:22:09,168 - root - INFO - test loss: 0.1417
+2026-12-27 10:22:09,168 - root - INFO - test average_precision, 0.9874
+2026-12-27 10:22:09,168 - root - INFO - test roc_auc, 0.9857
+2026-12-27 10:22:09,168 - root - INFO - new node test loss: 0.1730
+2026-12-27 10:22:09,168 - root - INFO - new node test average_precision, 0.9805
+2026-12-27 10:22:09,168 - root - INFO - new node test roc_auc, 0.9781
+2026-12-27 10:22:09,168 - root - INFO - Run 1 cost 200.24 seconds.
+2026-12-27 10:22:09,169 - root - INFO - metrics over 1 runs:
+2026-12-27 10:22:09,169 - root - INFO - validate average_precision, [np.float64(0.9894382705865907)]
+2026-12-27 10:22:09,169 - root - INFO - average validate average_precision, 0.9894 ± nan
+2026-12-27 10:22:09,169 - root - INFO - validate roc_auc, [np.float64(0.9880508372396578)]
+2026-12-27 10:22:09,169 - root - INFO - average validate roc_auc, 0.9881 ± nan
+2026-12-27 10:22:09,169 - root - INFO - new node validate average_precision, [np.float64(0.9844298119371573)]
+2026-12-27 10:22:09,169 - root - INFO - average new node validate average_precision, 0.9844 ± nan
+2026-12-27 10:22:09,169 - root - INFO - new node validate roc_auc, [np.float64(0.9824862516348989)]
+2026-12-27 10:22:09,169 - root - INFO - average new node validate roc_auc, 0.9825 ± nan
+2026-12-27 10:22:09,170 - root - INFO - test average_precision, [np.float64(0.9874240046969833)]
+2026-12-27 10:22:09,170 - root - INFO - average test average_precision, 0.9874 ± nan
+2026-12-27 10:22:09,170 - root - INFO - test roc_auc, [np.float64(0.9857251841212675)]
+2026-12-27 10:22:09,170 - root - INFO - average test roc_auc, 0.9857 ± nan
+2026-12-27 10:22:09,170 - root - INFO - new node test average_precision, [np.float64(0.9804776708638329)]
+2026-12-27 10:22:09,170 - root - INFO - average new node test average_precision, 0.9805 ± nan
+2026-12-27 10:22:09,170 - root - INFO - new node test roc_auc, [np.float64(0.9781356332975362)]
+2026-12-27 10:22:09,170 - root - INFO - average new node test roc_auc, 0.9781 ± nan

@@ -1,0 +1,53 @@
+2026-12-27 10:12:43,389 - root - INFO - ********** Run 1 starts. **********
+2026-12-27 10:12:43,389 - root - INFO - configuration is Namespace(dataset_name='wikipedia', batch_size=200, model_name='JODIE', gpu=0, num_neighbors=10, sample_neighbor_strategy='recent', time_scaling_factor=1e-06, num_walk_heads=8, num_heads=2, num_layers=1, walk_length=1, time_gap=2000, time_feat_dim=100, position_feat_dim=172, edge_bank_memory_mode='unlimited_memory', time_window_mode='fixed_proportion', patch_size=1, channel_embedding_dim=50, max_input_sequence_length=32, learning_rate=0.0001, dropout=0.1, num_epochs=1, optimizer='Adam', weight_decay=0.0, patience=20, val_ratio=0.15, test_ratio=0.15, num_runs=1, test_interval_epochs=10, negative_sample_strategy='random', load_best_configs=True, device='cuda:0', seed=0, save_model_name='JODIE_seed0')
+2026-12-27 10:12:44,249 - root - INFO - model -> Sequential(
+  (0): MemoryModel(
+    (time_encoder): TimeEncoder(
+      (w): Linear(in_features=1, out_features=100, bias=True)
+    )
+    (message_aggregator): MessageAggregator()
+    (memory_bank): MemoryBank(num_nodes=9228, memory_dim=172)
+    (memory_updater): RNNMemoryUpdater(
+      (memory_bank): MemoryBank(num_nodes=9228, memory_dim=172)
+      (memory_updater): RNNCell(616, 172)
+    )
+    (embedding_module): TimeProjectionEmbedding(
+      (dropout): Dropout(p=0.1, inplace=False)
+      (linear_layer): Linear(in_features=1, out_features=172, bias=True)
+    )
+  )
+  (1): MergeLayer(
+    (fc1): Linear(in_features=344, out_features=172, bias=True)
+    (fc2): Linear(in_features=172, out_features=1, bias=True)
+    (act): ReLU()
+  )
+)
+2026-12-27 10:12:44,249 - root - INFO - model name: JODIE, #parameters: 783748 B, 765.37890625 KB, 0.7474403381347656 MB.
+2026-12-27 10:13:03,580 - root - INFO - Epoch: 1, learning rate: 0.0001, train loss: 0.5396
+2026-12-27 10:13:03,580 - root - INFO - train average_precision, 0.7761
+2026-12-27 10:13:03,580 - root - INFO - train roc_auc, 0.8082
+2026-12-27 10:13:03,580 - root - INFO - validate loss: 0.4656
+2026-12-27 10:13:03,580 - root - INFO - validate average_precision, 0.8484
+2026-12-27 10:13:03,580 - root - INFO - validate roc_auc, 0.8620
+2026-12-27 10:13:03,580 - root - INFO - new node validate loss: 0.5096
+2026-12-27 10:13:03,580 - root - INFO - new node validate average_precision, 0.8247
+2026-12-27 10:13:03,580 - root - INFO - new node validate roc_auc, 0.8320
+2026-12-27 10:13:03,588 - root - INFO - save model ./saved_models/JODIE/wikipedia/JODIE_seed0/JODIE_seed0.pkl
+2026-12-27 10:13:04,665 - root - INFO - load model ./saved_models/JODIE/wikipedia/JODIE_seed0/JODIE_seed0.pkl
+2026-12-27 10:13:05,916 - root - INFO - get final performance on dataset wikipedia...
+2026-12-27 10:13:12,610 - root - INFO - test loss: 0.4769
+2026-12-27 10:13:12,610 - root - INFO - test average_precision, 0.8396
+2026-12-27 10:13:12,610 - root - INFO - test roc_auc, 0.8564
+2026-12-27 10:13:12,610 - root - INFO - new node test loss: 0.5298
+2026-12-27 10:13:12,610 - root - INFO - new node test average_precision, 0.8131
+2026-12-27 10:13:12,610 - root - INFO - new node test roc_auc, 0.8247
+2026-12-27 10:13:12,610 - root - INFO - Run 1 cost 29.22 seconds.
+2026-12-27 10:13:12,615 - root - INFO - metrics over 1 runs:
+2026-12-27 10:13:12,615 - root - INFO - test average_precision, [np.float64(0.839608111433639)]
+2026-12-27 10:13:12,615 - root - INFO - average test average_precision, 0.8396 ± nan
+2026-12-27 10:13:12,615 - root - INFO - test roc_auc, [np.float64(0.8563926358638695)]
+2026-12-27 10:13:12,615 - root - INFO - average test roc_auc, 0.8564 ± nan
+2026-12-27 10:13:12,615 - root - INFO - new node test average_precision, [np.float64(0.8131017796213043)]
+2026-12-27 10:13:12,615 - root - INFO - average new node test average_precision, 0.8131 ± nan
+2026-12-27 10:13:12,615 - root - INFO - new node test roc_auc, [np.float64(0.8247178540022723)]
+2026-12-27 10:13:12,615 - root - INFO - average new node test roc_auc, 0.8247 ± nan

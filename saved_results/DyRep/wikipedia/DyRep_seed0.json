@@ -1,0 +1,10 @@
+{
+    "test metrics": {
+        "average_precision": "0.7844",
+        "roc_auc": "0.7961"
+    },
+    "new node test metrics": {
+        "average_precision": "0.7518",
+        "roc_auc": "0.7693"
+    }
+}

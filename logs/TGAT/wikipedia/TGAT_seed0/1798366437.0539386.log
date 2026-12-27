@@ -1,0 +1,74 @@
+2026-12-27 10:13:57,054 - root - INFO - ********** Run 1 starts. **********
+2026-12-27 10:13:57,054 - root - INFO - configuration is Namespace(dataset_name='wikipedia', batch_size=200, model_name='TGAT', gpu=0, num_neighbors=20, sample_neighbor_strategy='recent', time_scaling_factor=1e-06, num_walk_heads=8, num_heads=2, num_layers=2, walk_length=1, time_gap=2000, time_feat_dim=100, position_feat_dim=172, edge_bank_memory_mode='unlimited_memory', time_window_mode='fixed_proportion', patch_size=1, channel_embedding_dim=50, max_input_sequence_length=32, learning_rate=0.0001, dropout=0.1, num_epochs=1, optimizer='Adam', weight_decay=0.0, patience=20, val_ratio=0.15, test_ratio=0.15, num_runs=1, test_interval_epochs=10, negative_sample_strategy='random', load_best_configs=True, device='cuda:0', seed=0, save_model_name='TGAT_seed0')
+2026-12-27 10:13:57,832 - root - INFO - model -> Sequential(
+  (0): TGAT(
+    (time_encoder): TimeEncoder(
+      (w): Linear(in_features=1, out_features=100, bias=True)
+    )
+    (temporal_conv_layers): ModuleList(
+      (0-1): 2 x MultiHeadAttention(
+        (query_projection): Linear(in_features=272, out_features=272, bias=False)
+        (key_projection): Linear(in_features=444, out_features=272, bias=False)
+        (value_projection): Linear(in_features=444, out_features=272, bias=False)
+        (layer_norm): LayerNorm((272,), eps=1e-05, elementwise_affine=True, bias=True)
+        (residual_fc): Linear(in_features=272, out_features=272, bias=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (merge_layers): ModuleList(
+      (0-1): 2 x MergeLayer(
+        (fc1): Linear(in_features=444, out_features=172, bias=True)
+        (fc2): Linear(in_features=172, out_features=172, bias=True)
+        (act): ReLU()
+      )
+    )
+  )
+  (1): MergeLayer(
+    (fc1): Linear(in_features=344, out_features=172, bias=True)
+    (fc2): Linear(in_features=172, out_features=1, bias=True)
+    (act): ReLU()
+  )
+)
+2026-12-27 10:13:57,833 - root - INFO - model name: TGAT, #parameters: 4211780 B, 4113.06640625 KB, 4.016666412353516 MB.
+2026-12-27 10:16:23,010 - root - INFO - Epoch: 1, learning rate: 0.0001, train loss: 0.3613
+2026-12-27 10:16:23,010 - root - INFO - train average_precision, 0.9221
+2026-12-27 10:16:23,010 - root - INFO - train roc_auc, 0.9231
+2026-12-27 10:16:23,010 - root - INFO - validate loss: 0.3452
+2026-12-27 10:16:23,010 - root - INFO - validate average_precision, 0.9262
+2026-12-27 10:16:23,010 - root - INFO - validate roc_auc, 0.9195
+2026-12-27 10:16:23,010 - root - INFO - new node validate loss: 0.3321
+2026-12-27 10:16:23,010 - root - INFO - new node validate average_precision, 0.9289
+2026-12-27 10:16:23,010 - root - INFO - new node validate roc_auc, 0.9248
+2026-12-27 10:16:23,011 - root - INFO - save model ./saved_models/TGAT/wikipedia/TGAT_seed0/TGAT_seed0.pkl
+2026-12-27 10:16:23,018 - root - INFO - load model ./saved_models/TGAT/wikipedia/TGAT_seed0/TGAT_seed0.pkl
+2026-12-27 10:16:23,024 - root - INFO - get final performance on dataset wikipedia...
+2026-12-27 10:17:22,422 - root - INFO - validate loss: 0.3452
+2026-12-27 10:17:22,422 - root - INFO - validate average_precision, 0.9262
+2026-12-27 10:17:22,426 - root - INFO - validate roc_auc, 0.9195
+2026-12-27 10:17:22,426 - root - INFO - new node validate loss: 0.3321
+2026-12-27 10:17:22,426 - root - INFO - new node validate average_precision, 0.9289
+2026-12-27 10:17:22,426 - root - INFO - new node validate roc_auc, 0.9248
+2026-12-27 10:17:22,426 - root - INFO - test loss: 0.3789
+2026-12-27 10:17:22,426 - root - INFO - test average_precision, 0.9093
+2026-12-27 10:17:22,426 - root - INFO - test roc_auc, 0.8999
+2026-12-27 10:17:22,427 - root - INFO - new node test loss: 0.3874
+2026-12-27 10:17:22,427 - root - INFO - new node test average_precision, 0.9035
+2026-12-27 10:17:22,427 - root - INFO - new node test roc_auc, 0.8945
+2026-12-27 10:17:22,427 - root - INFO - Run 1 cost 205.37 seconds.
+2026-12-27 10:17:22,427 - root - INFO - metrics over 1 runs:
+2026-12-27 10:17:22,427 - root - INFO - validate average_precision, [np.float64(0.9262480494320706)]
+2026-12-27 10:17:22,428 - root - INFO - average validate average_precision, 0.9262 ± nan
+2026-12-27 10:17:22,428 - root - INFO - validate roc_auc, [np.float64(0.9194814742563692)]
+2026-12-27 10:17:22,428 - root - INFO - average validate roc_auc, 0.9195 ± nan
+2026-12-27 10:17:22,428 - root - INFO - new node validate average_precision, [np.float64(0.9288820704736519)]
+2026-12-27 10:17:22,428 - root - INFO - average new node validate average_precision, 0.9289 ± nan
+2026-12-27 10:17:22,428 - root - INFO - new node validate roc_auc, [np.float64(0.9248197144432603)]
+2026-12-27 10:17:22,428 - root - INFO - average new node validate roc_auc, 0.9248 ± nan
+2026-12-27 10:17:22,428 - root - INFO - test average_precision, [np.float64(0.909266568194086)]
+2026-12-27 10:17:22,428 - root - INFO - average test average_precision, 0.9093 ± nan
+2026-12-27 10:17:22,428 - root - INFO - test roc_auc, [np.float64(0.8999088135254102)]
+2026-12-27 10:17:22,428 - root - INFO - average test roc_auc, 0.8999 ± nan
+2026-12-27 10:17:22,428 - root - INFO - new node test average_precision, [np.float64(0.9034712120577331)]
+2026-12-27 10:17:22,428 - root - INFO - average new node test average_precision, 0.9035 ± nan
+2026-12-27 10:17:22,428 - root - INFO - new node test roc_auc, [np.float64(0.8945173234657826)]
+2026-12-27 10:17:22,428 - root - INFO - average new node test roc_auc, 0.8945 ± nan
